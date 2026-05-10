@@ -1,0 +1,20 @@
+# render.yaml — Week 4: One-click deploy to Render.com
+# Push this to your repo root, then connect repo to Render
+
+services:
+  - type: web
+    name: ai-sec-monitor-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_URI
+        sync: false        # Set manually in Render dashboard (your Atlas URI)
+      - key: DB_NAME
+        value: ai_sec_monitor
+      - key: ANTHROPIC_API_KEY
+        sync: false        # Set manually — never commit this
+      - key: DISCORD_WEBHOOK_URL
+        sync: false        # Optional
